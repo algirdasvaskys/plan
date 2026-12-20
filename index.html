@@ -3,913 +3,610 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Operation Christmas Tree</title>
+  <title></title>
+
   <style>
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
     html,
     body {
-      margin: 0;
       width: 100%;
       min-height: 100%;
       overflow: hidden;
-      background: #020617;
-      font-family: Arial, Helvetica, sans-serif;
-      color: white;
+      background: #02030a;
     }
 
     body {
-      background:
-        radial-gradient(circle at top, #1e3a8a 0%, #0f172a 38%, #020617 100%);
+      display: grid;
+      place-items: center;
+      font-family: system-ui, sans-serif;
     }
 
-    canvas {
-      display: block;
+    .space {
+      position: relative;
       width: 100vw;
       height: 100vh;
-    }
-
-    .hud {
-      position: fixed;
-      top: 16px;
-      left: 16px;
-      width: min(360px, calc(100vw - 32px));
-      padding: 16px;
-      border: 1px solid rgba(125, 211, 252, 0.4);
-      border-radius: 18px;
-      background: rgba(15, 23, 42, 0.58);
-      backdrop-filter: blur(14px);
-      box-shadow:
-        0 0 28px rgba(56, 189, 248, 0.16),
-        inset 0 0 18px rgba(255, 255, 255, 0.04);
-      z-index: 10;
-    }
-
-    .hud-title {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 10px;
-    }
-
-    .hud h1 {
-      margin: 0;
-      font-size: 1rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: #bae6fd;
-      text-shadow: 0 0 14px rgba(186, 230, 253, 0.75);
-    }
-
-    .status {
-      padding: 5px 9px;
-      border-radius: 999px;
-      background: rgba(34, 197, 94, 0.18);
-      border: 1px solid rgba(74, 222, 128, 0.5);
-      color: #bbf7d0;
-      font-size: 0.7rem;
-      letter-spacing: 0.1em;
-      white-space: nowrap;
-      animation: pulseStatus 1s ease-in-out infinite alternate;
-    }
-
-    @keyframes pulseStatus {
-      from {
-        box-shadow: 0 0 8px rgba(74, 222, 128, 0.2);
-      }
-
-      to {
-        box-shadow: 0 0 18px rgba(74, 222, 128, 0.75);
-      }
-    }
-
-    .readout {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .card {
-      padding: 10px;
-      border-radius: 14px;
-      background: rgba(2, 6, 23, 0.5);
-      border: 1px solid rgba(148, 163, 184, 0.18);
-    }
-
-    .label {
-      font-size: 0.65rem;
-      text-transform: uppercase;
-      letter-spacing: 0.13em;
-      color: #94a3b8;
-      margin-bottom: 4px;
-    }
-
-    .value {
-      font-size: 1rem;
-      font-weight: bold;
-      color: #fef9c3;
-    }
-
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    button {
-      border: none;
-      border-radius: 999px;
-      padding: 9px 12px;
-      color: white;
-      font-weight: 700;
-      cursor: pointer;
-      background: linear-gradient(135deg, #0ea5e9, #2563eb);
-      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.28);
-      transition: transform 0.2s ease, filter 0.2s ease;
-    }
-
-    button:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.15);
-    }
-
-    button.secondary {
-      background: linear-gradient(135deg, #16a34a, #15803d);
-    }
-
-    button.danger {
-      background: linear-gradient(135deg, #e11d48, #be123c);
-    }
-
-    .footer-help {
-      margin-top: 10px;
-      font-size: 0.72rem;
-      line-height: 1.45;
-      color: #cbd5e1;
-    }
-
-    .mission-banner {
-      position: fixed;
-      right: 16px;
-      bottom: 16px;
-      width: min(430px, calc(100vw - 32px));
-      padding: 18px;
-      border-radius: 24px;
-      background: rgba(127, 29, 29, 0.38);
-      border: 1px solid rgba(248, 113, 113, 0.35);
-      backdrop-filter: blur(12px);
-      box-shadow:
-        0 0 30px rgba(239, 68, 68, 0.18),
-        inset 0 0 24px rgba(255, 255, 255, 0.05);
-      z-index: 10;
-    }
-
-    .mission-banner h2 {
-      margin: 0 0 6px;
-      font-size: clamp(1.4rem, 5vw, 2.5rem);
-      color: #fff7ed;
-      text-shadow:
-        0 0 12px #ef4444,
-        0 0 22px #facc15;
-    }
-
-    .mission-banner p {
-      margin: 0;
-      color: #fee2e2;
-      line-height: 1.45;
-    }
-
-    .scanline {
-      pointer-events: none;
-      position: fixed;
-      inset: 0;
-      z-index: 20;
+      overflow: hidden;
       background:
-        linear-gradient(
-          to bottom,
+        radial-gradient(circle at 50% 50%, rgba(255, 140, 0, 0.14), transparent 18%),
+        radial-gradient(circle at 50% 50%, rgba(255, 70, 0, 0.12), transparent 30%),
+        radial-gradient(circle at 30% 20%, rgba(86, 120, 255, 0.18), transparent 32%),
+        radial-gradient(circle at 75% 70%, rgba(255, 64, 129, 0.12), transparent 34%),
+        radial-gradient(circle at center, #11142d 0%, #050714 48%, #010208 100%);
+      animation: skyShift 16s ease-in-out infinite alternate;
+    }
+
+    .space::before,
+    .space::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .space::before {
+      background-image:
+        radial-gradient(circle, rgba(255,255,255,0.95) 1px, transparent 1.4px),
+        radial-gradient(circle, rgba(255,255,255,0.65) 1px, transparent 1.3px),
+        radial-gradient(circle, rgba(255,255,255,0.35) 1px, transparent 1.2px);
+      background-size: 90px 90px, 150px 150px, 230px 230px;
+      background-position: 10px 20px, 80px 40px, 160px 120px;
+      animation: stars 80s linear infinite;
+      opacity: 0.7;
+    }
+
+    .space::after {
+      background:
+        radial-gradient(circle at 50% 50%, transparent 0%, transparent 40%, rgba(0,0,0,0.52) 100%);
+    }
+
+    @keyframes stars {
+      from {
+        transform: translate3d(0, 0, 0);
+      }
+      to {
+        transform: translate3d(-90px, 90px, 0);
+      }
+    }
+
+    @keyframes skyShift {
+      0% {
+        filter: hue-rotate(0deg) saturate(1.1);
+      }
+      100% {
+        filter: hue-rotate(25deg) saturate(1.35);
+      }
+    }
+
+    .sun-system {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      perspective: 900px;
+    }
+
+    .sun-field {
+      position: relative;
+      width: min(78vw, 520px);
+      aspect-ratio: 1 / 1;
+      display: grid;
+      place-items: center;
+      transform-style: preserve-3d;
+      animation: drift 8s ease-in-out infinite;
+    }
+
+    @keyframes drift {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-14px);
+      }
+    }
+
+    .spectrum-aura {
+      position: absolute;
+      inset: -30%;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(255,255,255,0.12), transparent 18%),
+        conic-gradient(
+          from 0deg,
+          #ff004c,
+          #ff7a00,
+          #ffe600,
+          #38ff00,
+          #00ffd5,
+          #006eff,
+          #8f00ff,
+          #ff004c
+        );
+      filter: blur(34px);
+      opacity: 0.72;
+      mix-blend-mode: screen;
+      animation:
+        spectrumShift 9s ease-in-out infinite,
+        auraPulse 4.5s ease-in-out infinite;
+    }
+
+    .spectrum-aura.two {
+      inset: -48%;
+      opacity: 0.3;
+      filter: blur(58px);
+      animation-duration: 13s, 5.5s;
+    }
+
+    @keyframes spectrumShift {
+      0% {
+        filter: blur(34px) hue-rotate(0deg) saturate(1.1);
+        transform: scale(1);
+      }
+      33% {
+        filter: blur(38px) hue-rotate(55deg) saturate(1.35);
+        transform: scale(1.03);
+      }
+      66% {
+        filter: blur(36px) hue-rotate(120deg) saturate(1.5);
+        transform: scale(0.98);
+      }
+      100% {
+        filter: blur(34px) hue-rotate(360deg) saturate(1.1);
+        transform: scale(1);
+      }
+    }
+
+    @keyframes auraPulse {
+      0%, 100% {
+        opacity: 0.55;
+      }
+      50% {
+        opacity: 0.9;
+      }
+    }
+
+    .rays {
+      position: absolute;
+      inset: -20%;
+      border-radius: 50%;
+      background:
+        repeating-conic-gradient(
+          from 0deg,
+          rgba(255,255,255,0.85) 0deg 1.5deg,
+          rgba(255,196,0,0.5) 1.5deg 4deg,
+          transparent 4deg 9deg,
+          rgba(255,60,0,0.45) 9deg 11deg,
+          transparent 11deg 18deg
+        );
+      mask-image: radial-gradient(circle, transparent 0 34%, black 36% 100%);
+      -webkit-mask-image: radial-gradient(circle, transparent 0 34%, black 36% 100%);
+      filter: blur(4px);
+      opacity: 0.68;
+      animation: raysPulse 5s ease-in-out infinite;
+    }
+
+    .rays.second {
+      inset: -33%;
+      opacity: 0.32;
+      filter: blur(9px);
+      animation-duration: 7s;
+    }
+
+    @keyframes raysPulse {
+      0%, 100% {
+        transform: scale(0.96);
+        opacity: 0.35;
+      }
+      50% {
+        transform: scale(1.05);
+        opacity: 0.78;
+      }
+    }
+
+    .sun {
+      position: relative;
+      width: 48%;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 33% 27%, #fffbd1 0%, #fff176 13%, transparent 22%),
+        radial-gradient(circle at 62% 70%, rgba(255, 44, 0, 0.75), transparent 25%),
+        radial-gradient(circle at 30% 78%, rgba(255, 170, 0, 0.72), transparent 27%),
+        radial-gradient(circle at center, #fff06a 0%, #ffb000 28%, #ff5d00 58%, #a31300 100%);
+      box-shadow:
+        0 0 18px #fff7a0,
+        0 0 45px #ffd000,
+        0 0 95px #ff7a00,
+        0 0 170px rgba(255, 48, 0, 0.95),
+        inset -28px -36px 55px rgba(100, 0, 0, 0.35),
+        inset 18px 15px 45px rgba(255, 255, 220, 0.38);
+      animation: sunPulse 3.8s ease-in-out infinite;
+      z-index: 5;
+    }
+
+    @keyframes sunPulse {
+      0%, 100% {
+        transform: scale(1);
+        filter: hue-rotate(0deg) brightness(1.12) saturate(1.3);
+      }
+      25% {
+        filter: hue-rotate(10deg) brightness(1.2) saturate(1.45);
+      }
+      50% {
+        transform: scale(1.035);
+        filter: hue-rotate(-10deg) brightness(1.32) saturate(1.65);
+      }
+      75% {
+        filter: hue-rotate(16deg) brightness(1.2) saturate(1.45);
+      }
+    }
+
+    .sun::before {
+      content: "";
+      position: absolute;
+      inset: -18%;
+      border-radius: 50%;
+      background:
+        repeating-conic-gradient(
+          from 20deg,
+          rgba(255,255,255,0.2) 0deg 7deg,
+          rgba(255,102,0,0.12) 7deg 15deg,
+          rgba(120,0,0,0.16) 15deg 24deg
+        ),
+        radial-gradient(circle at 25% 35%, rgba(255,255,255,0.44), transparent 11%),
+        radial-gradient(circle at 74% 42%, rgba(255,255,120,0.28), transparent 14%),
+        radial-gradient(circle at 48% 72%, rgba(190,0,0,0.26), transparent 19%);
+      mix-blend-mode: overlay;
+      animation: surfaceAlive 4s ease-in-out infinite alternate;
+    }
+
+    .sun::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 30% 25%, rgba(255,255,255,0.38), transparent 19%),
+        linear-gradient(135deg, rgba(255,255,255,0.2), transparent 38%, rgba(70,0,0,0.22));
+      mix-blend-mode: screen;
+    }
+
+    @keyframes surfaceAlive {
+      0% {
+        opacity: 0.55;
+        transform: scale(1);
+        filter: contrast(1.05);
+      }
+      100% {
+        opacity: 0.9;
+        transform: scale(1.08);
+        filter: contrast(1.3);
+      }
+    }
+
+    .plasma {
+      position: absolute;
+      inset: 7%;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 25% 30%, rgba(255,255,255,0.28), transparent 18%),
+        radial-gradient(circle at 75% 45%, rgba(255,230,0,0.2), transparent 19%),
+        radial-gradient(circle at 50% 75%, rgba(255,45,0,0.22), transparent 22%),
+        conic-gradient(
+          from 180deg,
           transparent,
-          transparent 48%,
-          rgba(125, 211, 252, 0.07) 50%,
-          transparent 52%,
+          rgba(255,255,255,0.22),
+          rgba(255,0,64,0.14),
+          rgba(255,255,0,0.2),
+          transparent,
+          rgba(255,90,0,0.18),
+          rgba(255,255,255,0.2),
           transparent
         );
-      background-size: 100% 8px;
+      filter: blur(8px);
+      opacity: 0.88;
       mix-blend-mode: screen;
-      opacity: 0.35;
+      animation: plasmaGlow 4.5s ease-in-out infinite alternate;
+      z-index: 6;
     }
 
-    .vignette {
-      pointer-events: none;
-      position: fixed;
-      inset: 0;
-      z-index: 19;
+    @keyframes plasmaGlow {
+      from {
+        opacity: 0.55;
+        transform: scale(0.98);
+      }
+      to {
+        opacity: 0.95;
+        transform: scale(1.08);
+      }
+    }
+
+    .flare {
+      position: absolute;
+      width: 34%;
+      height: 12%;
+      border-radius: 999px;
       background:
-        radial-gradient(circle at center, transparent 45%, rgba(0, 0, 0, 0.55) 100%);
+        linear-gradient(90deg, rgba(255,255,255,0.95), rgba(255,219,60,0.9), rgba(255,69,0,0.5), transparent);
+      filter: blur(3px);
+      transform-origin: left center;
+      z-index: 4;
+      opacity: 0;
+      animation: flare 4s ease-in-out infinite;
     }
 
-    @media (max-width: 720px) {
-      .hud {
-        top: 10px;
-        left: 10px;
-        padding: 12px;
+    .flare.one {
+      top: 24%;
+      left: 68%;
+      transform: rotate(-25deg);
+    }
+
+    .flare.two {
+      bottom: 20%;
+      right: 68%;
+      transform: rotate(155deg);
+      animation-delay: 1.2s;
+    }
+
+    .flare.three {
+      top: 62%;
+      left: 73%;
+      transform: rotate(25deg);
+      animation-delay: 2.1s;
+    }
+
+    @keyframes flare {
+      0%, 100% {
+        opacity: 0;
+        scale: 0.5 0.8;
+      }
+      35% {
+        opacity: 0.95;
+        scale: 1.25 1;
+      }
+      60% {
+        opacity: 0.35;
+        scale: 0.9 0.9;
+      }
+    }
+
+    .spark {
+      position: absolute;
+      border-radius: 50%;
+      background: white;
+      pointer-events: none;
+      opacity: 0;
+      box-shadow:
+        0 0 10px white,
+        0 0 20px #ffd000,
+        0 0 36px #ff4c00;
+      animation: sparkRise 3.2s ease-out infinite;
+    }
+
+    .spark.s1 {
+      width: 8px;
+      height: 8px;
+      left: 50%;
+      top: 21%;
+    }
+
+    .spark.s2 {
+      width: 6px;
+      height: 6px;
+      left: 64%;
+      top: 28%;
+      animation-delay: 0.7s;
+    }
+
+    .spark.s3 {
+      width: 7px;
+      height: 7px;
+      left: 37%;
+      top: 30%;
+      animation-delay: 1.4s;
+    }
+
+    .spark.s4 {
+      width: 5px;
+      height: 5px;
+      left: 57%;
+      top: 72%;
+      animation-delay: 2.1s;
+      box-shadow:
+        0 0 10px #00eaff,
+        0 0 25px #006eff,
+        0 0 42px #8f00ff;
+    }
+
+    @keyframes sparkRise {
+      0% {
+        opacity: 0;
+        transform: translateY(0) scale(0.4);
+      }
+      25% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-90px) scale(1.3);
+      }
+    }
+
+    .lens {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 44% 48%, transparent 0%, transparent 22%, rgba(255,255,255,0.05) 23%, transparent 27%),
+        linear-gradient(115deg, transparent 0%, transparent 44%, rgba(255,255,255,0.08) 48%, transparent 54%, transparent 100%);
+      mix-blend-mode: screen;
+      pointer-events: none;
+      z-index: 20;
+      animation: lensMove 8s ease-in-out infinite;
+    }
+
+    @keyframes lensMove {
+      0%, 100% {
+        opacity: 0.2;
+        transform: translateX(-3%);
+      }
+      50% {
+        opacity: 0.55;
+        transform: translateX(3%);
+      }
+    }
+
+    .nebula {
+      position: absolute;
+      width: 80vmax;
+      height: 80vmax;
+      border-radius: 50%;
+      background:
+        conic-gradient(
+          from 130deg,
+          transparent,
+          rgba(255,0,100,0.08),
+          rgba(0,200,255,0.09),
+          transparent,
+          rgba(255,200,0,0.07),
+          transparent
+        );
+      filter: blur(30px);
+      opacity: 0.8;
+      animation: nebulaGlow 10s ease-in-out infinite alternate;
+    }
+
+    @keyframes nebulaGlow {
+      from {
+        opacity: 0.45;
+        transform: scale(0.96);
+      }
+      to {
+        opacity: 0.85;
+        transform: scale(1.06);
+      }
+    }
+
+    .redirect-text {
+      position: fixed;
+      left: 50%;
+      bottom: 2rem;
+      transform: translateX(-50%);
+      z-index: 50;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+      letter-spacing: 0.04em;
+      text-shadow:
+        0 0 10px rgba(255, 180, 0, 0.9),
+        0 0 20px rgba(255, 60, 0, 0.7);
+      animation: textPulse 1.4s ease-in-out infinite;
+      text-align: center;
+      padding: 0 1rem;
+      width: 100%;
+    }
+
+    @keyframes textPulse {
+      0%, 100% {
+        opacity: 0.55;
+      }
+      50% {
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .sun-field {
+        width: 95vw;
       }
 
-      .mission-banner {
-        right: 10px;
-        bottom: 10px;
-        padding: 14px;
+      .sun {
+        width: 54%;
       }
 
-      .readout {
-        grid-template-columns: 1fr;
+      .spectrum-aura {
+        inset: -22%;
       }
 
-      button {
-        padding: 8px 10px;
-        font-size: 0.8rem;
+      .spectrum-aura.two {
+        inset: -36%;
+      }
+
+      .redirect-text {
+        bottom: 1.25rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
       }
     }
   </style>
 </head>
+
 <body>
-  <canvas id="operationCanvas"></canvas>
+  <div class="space">
+    <div class="nebula"></div>
 
-  <section class="hud">
-    <div class="hud-title">
-      <h1>Operation Christmas Tree</h1>
-      <div class="status" id="status">ONLINE</div>
-    </div>
+    <main class="sun-system" aria-label="Animated sun with changing spectrum">
+      <div class="sun-field">
+        <div class="spectrum-aura"></div>
+        <div class="spectrum-aura two"></div>
 
-    <div class="readout">
-      <div class="card">
-        <div class="label">Tree Energy</div>
-        <div class="value" id="energy">100%</div>
+        <div class="rays"></div>
+        <div class="rays second"></div>
+
+        <div class="flare one"></div>
+        <div class="flare two"></div>
+        <div class="flare three"></div>
+
+        <div class="spark s1"></div>
+        <div class="spark s2"></div>
+        <div class="spark s3"></div>
+        <div class="spark s4"></div>
+
+        <div class="sun">
+          <div class="plasma"></div>
+        </div>
       </div>
+    </main>
 
-      <div class="card">
-        <div class="label">Ornaments</div>
-        <div class="value" id="ornaments">0</div>
-      </div>
+    <div class="lens"></div>
 
-      <div class="card">
-        <div class="label">Snow Density</div>
-        <div class="value" id="snowDensity">Normal</div>
-      </div>
+    <div class="redirect-text">
+     
 
-      <div class="card">
-        <div class="label">Mission Timer</div>
-        <div class="value" id="timer">00:00</div>
-      </div>
+
+
+
+
+Biffy Clyro - Bubbles (Official Music Video)... youtube link
     </div>
-
-    <div class="controls">
-      <button onclick="operationChristmasTree('ignite')">Ignite</button>
-      <button class="secondary" onclick="operationChristmasTree('boost')">Boost Magic</button>
-      <button onclick="operationChristmasTree('snow')">Snow Mode</button>
-      <button class="danger" onclick="operationChristmasTree('fireworks')">Fireworks</button>
-      <button onclick="operationChristmasTree('stealth')">Stealth</button>
-    </div>
-
-    <div class="footer-help">
-      Keyboard: <b>I</b> ignite, <b>B</b> boost, <b>S</b> snow, <b>F</b> fireworks, <b>T</b> stealth.
-      Click anywhere to launch sparks.
-    </div>
-  </section>
-
-  <section class="mission-banner">
-    <h2>Merry Christmas</h2>
-    <p>
-      Mission active: deploy light grid, stabilize festive energy,
-      and keep the tree glowing through the snowstorm.
-    </p>
-  </section>
-
-  <div class="scanline"></div>
-  <div class="vignette"></div>
+  </div>
 
   <script>
-    const canvas = document.getElementById("operationCanvas");
-    const ctx = canvas.getContext("2d");
-
-    const energyEl = document.getElementById("energy");
-    const ornamentsEl = document.getElementById("ornaments");
-    const snowDensityEl = document.getElementById("snowDensity");
-    const timerEl = document.getElementById("timer");
-    const statusEl = document.getElementById("status");
-
-    let width;
-    let height;
-    let centerX;
-    let groundY;
-
-    let particles = [];
-    let snowflakes = [];
-    let lights = [];
-    let ornaments = [];
-    let fireworks = [];
-
-    let magicLevel = 1;
-    let snowMode = 1;
-    let stealth = false;
-    let startedAt = Date.now();
-    let hueShift = 0;
-    let treeRotation = 0;
-
-    function resizeCanvas() {
-      width = canvas.width = window.innerWidth * devicePixelRatio;
-      height = canvas.height = window.innerHeight * devicePixelRatio;
-      canvas.style.width = window.innerWidth + "px";
-      canvas.style.height = window.innerHeight + "px";
-      ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
-
-      width = window.innerWidth;
-      height = window.innerHeight;
-      centerX = width / 2;
-      groundY = height * 0.86;
-
-      initializeTree();
-      initializeSnow();
-    }
-
-    function random(min, max) {
-      return Math.random() * (max - min) + min;
-    }
-
-    function initializeTree() {
-      lights = [];
-      ornaments = [];
-
-      const treeHeight = Math.min(470, height * 0.62);
-      const treeTop = groundY - treeHeight;
-      const layers = 5;
-
-      for (let layer = 0; layer < layers; layer++) {
-        const y = treeTop + layer * treeHeight * 0.17 + 90;
-        const layerWidth = 90 + layer * 55;
-        const count = 8 + layer * 5;
-
-        for (let i = 0; i < count; i++) {
-          const t = i / Math.max(1, count - 1);
-          const x = centerX - layerWidth / 2 + t * layerWidth;
-          const arcY = y + Math.sin(t * Math.PI) * 34;
-
-          lights.push({
-            x,
-            y: arcY,
-            radius: random(3, 6),
-            color: ["#ff1744", "#00e5ff", "#ffea00", "#76ff03", "#ff9100", "#f500ff"][i % 6],
-            phase: random(0, Math.PI * 2),
-            layer
-          });
-        }
-
-        for (let j = 0; j < 4 + layer; j++) {
-          const spread = layerWidth * 0.82;
-          ornaments.push({
-            x: centerX + random(-spread / 2, spread / 2),
-            y: y + random(-12, 70),
-            radius: random(8, 16),
-            color: ["#ef4444", "#facc15", "#38bdf8", "#a855f7", "#fb7185"][j % 5],
-            phase: random(0, Math.PI * 2)
-          });
-        }
-      }
-
-      ornamentsEl.textContent = ornaments.length;
-    }
-
-    function initializeSnow() {
-      snowflakes = [];
-
-      const total = Math.floor(120 * snowMode);
-
-      for (let i = 0; i < total; i++) {
-        snowflakes.push({
-          x: random(0, width),
-          y: random(0, height),
-          radius: random(1, 4),
-          speed: random(0.5, 2.3) * snowMode,
-          drift: random(-0.8, 0.8),
-          phase: random(0, Math.PI * 2)
-        });
-      }
-    }
-
-    function drawBackground(time) {
-      const gradient = ctx.createRadialGradient(
-        width * 0.5,
-        height * 0.15,
-        40,
-        width * 0.5,
-        height * 0.45,
-        height
-      );
-
-      if (stealth) {
-        gradient.addColorStop(0, "#0f172a");
-        gradient.addColorStop(0.55, "#020617");
-        gradient.addColorStop(1, "#000000");
-      } else {
-        gradient.addColorStop(0, `hsl(${215 + hueShift}, 72%, 32%)`);
-        gradient.addColorStop(0.48, "#0f172a");
-        gradient.addColorStop(1, "#020617");
-      }
-
-      ctx.fillStyle = gradient;
-      ctx.fillRect(0, 0, width, height);
-
-      ctx.save();
-      ctx.globalAlpha = stealth ? 0.25 : 0.75;
-      ctx.fillStyle = "#fff7cc";
-      ctx.beginPath();
-      ctx.arc(width * 0.82, height * 0.14, 38, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.globalCompositeOperation = "destination-out";
-      ctx.beginPath();
-      ctx.arc(width * 0.8, height * 0.12, 38, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-
-      for (let i = 0; i < 70; i++) {
-        const x = (i * 139.7) % width;
-        const y = (i * 83.3) % (height * 0.58);
-        const pulse = 0.4 + Math.sin(time * 0.002 + i) * 0.35;
-        ctx.globalAlpha = stealth ? pulse * 0.25 : pulse;
-        ctx.fillStyle = "#ffffff";
-        ctx.beginPath();
-        ctx.arc(x, y, i % 3 === 0 ? 1.6 : 1, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      ctx.globalAlpha = 1;
-    }
-
-    function drawGround() {
-      const gradient = ctx.createRadialGradient(
-        centerX,
-        groundY,
-        30,
-        centerX,
-        groundY + 70,
-        width * 0.7
-      );
-
-      gradient.addColorStop(0, "#ffffff");
-      gradient.addColorStop(0.55, "#dbeafe");
-      gradient.addColorStop(1, "#93c5fd");
-
-      ctx.fillStyle = gradient;
-      ctx.beginPath();
-      ctx.ellipse(centerX, groundY + 65, width * 0.65, 120, 0, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    function drawTree(time) {
-      const treeHeight = Math.min(470, height * 0.62);
-      const treeTop = groundY - treeHeight;
-      const trunkWidth = 60;
-      const trunkHeight = 90;
-
-      treeRotation = Math.sin(time * 0.0012) * 0.02;
-
-      ctx.save();
-      ctx.translate(centerX, groundY - treeHeight * 0.38);
-      ctx.rotate(treeRotation);
-      ctx.translate(-centerX, -(groundY - treeHeight * 0.38));
-
-      ctx.fillStyle = "#7c2d12";
-      roundRect(centerX - trunkWidth / 2, groundY - trunkHeight, trunkWidth, trunkHeight, 8);
-      ctx.fill();
-
-      const layerColors = stealth
-        ? ["#064e3b", "#052e2b", "#042f2e", "#022c22", "#011f1a"]
-        : ["#22c55e", "#16a34a", "#15803d", "#166534", "#14532d"];
-
-      for (let i = 0; i < 5; i++) {
-        const y = treeTop + i * treeHeight * 0.16;
-        const layerHeight = treeHeight * 0.28;
-        const halfWidth = 78 + i * 50;
-
-        ctx.fillStyle = layerColors[i];
-
-        ctx.beginPath();
-        ctx.moveTo(centerX, y);
-        ctx.quadraticCurveTo(centerX - halfWidth * 0.6, y + layerHeight * 0.62, centerX - halfWidth, y + layerHeight);
-        ctx.lineTo(centerX + halfWidth, y + layerHeight);
-        ctx.quadraticCurveTo(centerX + halfWidth * 0.6, y + layerHeight * 0.62, centerX, y);
-        ctx.closePath();
-        ctx.fill();
-
-        ctx.save();
-        ctx.globalAlpha = 0.18;
-        ctx.fillStyle = "#ffffff";
-        ctx.beginPath();
-        ctx.moveTo(centerX, y + 8);
-        ctx.lineTo(centerX - halfWidth * 0.22, y + layerHeight * 0.92);
-        ctx.lineTo(centerX + halfWidth * 0.12, y + layerHeight * 0.92);
-        ctx.closePath();
-        ctx.fill();
-        ctx.restore();
-      }
-
-      drawStar(time);
-      drawGarlands(time);
-      drawOrnaments(time);
-      drawLights(time);
-
-      ctx.restore();
-
-      drawGifts();
-    }
-
-    function drawStar(time) {
-      const y = groundY - Math.min(470, height * 0.62) - 24;
-      const pulse = 1 + Math.sin(time * 0.006) * 0.12;
-
-      ctx.save();
-      ctx.translate(centerX, y);
-      ctx.rotate(time * 0.001);
-      ctx.scale(pulse, pulse);
-
-      ctx.shadowColor = "#fde047";
-      ctx.shadowBlur = stealth ? 12 : 35;
-      ctx.fillStyle = stealth ? "#facc15" : "#fef08a";
-
-      ctx.beginPath();
-
-      for (let i = 0; i < 10; i++) {
-        const angle = -Math.PI / 2 + i * Math.PI / 5;
-        const radius = i % 2 === 0 ? 34 : 14;
-        ctx.lineTo(Math.cos(angle) * radius, Math.sin(angle) * radius);
-      }
-
-      ctx.closePath();
-      ctx.fill();
-      ctx.restore();
-    }
-
-    function drawGarlands(time) {
-      ctx.save();
-      ctx.lineWidth = 5;
-      ctx.setLineDash([6, 10]);
-      ctx.strokeStyle = stealth ? "rgba(250, 204, 21, 0.35)" : "#facc15";
-      ctx.shadowColor = "#fde047";
-      ctx.shadowBlur = stealth ? 4 : 12;
-
-      const treeHeight = Math.min(470, height * 0.62);
-      const treeTop = groundY - treeHeight;
-
-      for (let i = 0; i < 4; i++) {
-        const y = treeTop + 140 + i * 82;
-        const w = 130 + i * 60;
-
-        ctx.beginPath();
-
-        for (let p = 0; p <= 1; p += 0.04) {
-          const x = centerX - w / 2 + p * w;
-          const wave = Math.sin(p * Math.PI) * 34 + Math.sin(time * 0.003 + p * 8 + i) * 3;
-
-          if (p === 0) {
-            ctx.moveTo(x, y + wave);
-          } else {
-            ctx.lineTo(x, y + wave);
-          }
-        }
-
-        ctx.stroke();
-      }
-
-      ctx.setLineDash([]);
-      ctx.restore();
-    }
-
-    function drawLights(time) {
-      lights.forEach((light, index) => {
-        const blink = 0.45 + Math.sin(time * 0.006 + light.phase) * 0.55;
-        const radius = light.radius * (1 + blink * 0.65) * magicLevel;
-
-        ctx.save();
-        ctx.globalAlpha = stealth ? 0.22 + blink * 0.25 : 0.65 + blink * 0.35;
-        ctx.shadowColor = light.color;
-        ctx.shadowBlur = stealth ? 8 : 24 * magicLevel;
-        ctx.fillStyle = light.color;
-
-        ctx.beginPath();
-        ctx.arc(light.x, light.y, radius, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-
-        if (index % 3 === 0 && !stealth) {
-          addParticle(light.x, light.y, light.color, 0.45);
-        }
-      });
-    }
-
-    function drawOrnaments(time) {
-      ornaments.forEach((ornament) => {
-        const bob = Math.sin(time * 0.0025 + ornament.phase) * 3;
-
-        ctx.save();
-        ctx.shadowColor = ornament.color;
-        ctx.shadowBlur = stealth ? 3 : 8;
-        ctx.fillStyle = ornament.color;
-        ctx.beginPath();
-        ctx.arc(ornament.x, ornament.y + bob, ornament.radius, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.globalAlpha = 0.55;
-        ctx.fillStyle = "#ffffff";
-        ctx.beginPath();
-        ctx.arc(
-          ornament.x - ornament.radius * 0.3,
-          ornament.y + bob - ornament.radius * 0.35,
-          ornament.radius * 0.25,
-          0,
-          Math.PI * 2
-        );
-        ctx.fill();
-        ctx.restore();
-      });
-    }
-
-    function drawGifts() {
-      const gifts = [
-        { x: centerX - 175, y: groundY - 52, w: 72, h: 56, color: "#ef4444", ribbon: "#fee2e2" },
-        { x: centerX + 110, y: groundY - 58, w: 88, h: 62, color: "#2563eb", ribbon: "#dbeafe" },
-        { x: centerX - 36, y: groundY - 72, w: 86, h: 76, color: "#9333ea", ribbon: "#fef3c7" }
-      ];
-
-      gifts.forEach((gift) => {
-        ctx.save();
-        ctx.shadowColor = "rgba(0,0,0,0.35)";
-        ctx.shadowBlur = 18;
-        ctx.fillStyle = gift.color;
-        roundRect(gift.x, gift.y, gift.w, gift.h, 8);
-        ctx.fill();
-
-        ctx.fillStyle = gift.ribbon;
-        ctx.fillRect(gift.x + gift.w / 2 - 6, gift.y, 12, gift.h);
-        ctx.fillRect(gift.x, gift.y + gift.h * 0.38, gift.w, 12);
-
-        ctx.beginPath();
-        ctx.ellipse(gift.x + gift.w / 2 - 12, gift.y - 3, 16, 9, -0.4, 0, Math.PI * 2);
-        ctx.ellipse(gift.x + gift.w / 2 + 12, gift.y - 3, 16, 9, 0.4, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.restore();
-      });
-    }
-
-    function drawSnow(time) {
-      ctx.save();
-      ctx.fillStyle = "#ffffff";
-
-      snowflakes.forEach((snow) => {
-        snow.y += snow.speed;
-        snow.x += Math.sin(time * 0.001 + snow.phase) * 0.4 + snow.drift;
-
-        if (snow.y > height + 10) {
-          snow.y = -10;
-          snow.x = random(0, width);
-        }
-
-        if (snow.x < -10) snow.x = width + 10;
-        if (snow.x > width + 10) snow.x = -10;
-
-        ctx.globalAlpha = stealth ? 0.35 : random(0.45, 0.95);
-        ctx.beginPath();
-        ctx.arc(snow.x, snow.y, snow.radius, 0, Math.PI * 2);
-        ctx.fill();
-      });
-
-      ctx.restore();
-      ctx.globalAlpha = 1;
-    }
-
-    function addParticle(x, y, color, power) {
-      particles.push({
-        x,
-        y,
-        vx: random(-1.5, 1.5) * power,
-        vy: random(-2.2, -0.2) * power,
-        life: random(30, 70),
-        maxLife: 70,
-        radius: random(1, 3) * magicLevel,
-        color
-      });
-
-      if (particles.length > 700) {
-        particles.splice(0, particles.length - 700);
-      }
-    }
-
-    function drawParticles() {
-      particles = particles.filter((p) => p.life > 0);
-
-      particles.forEach((p) => {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vy += 0.025;
-        p.life--;
-
-        ctx.save();
-        ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
-        ctx.shadowColor = p.color;
-        ctx.shadowBlur = 16;
-        ctx.fillStyle = p.color;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      });
-    }
-
-    function launchFirework(x, y) {
-      const colors = ["#facc15", "#22c55e", "#38bdf8", "#ef4444", "#a855f7", "#ffffff"];
-
-      for (let i = 0; i < 90; i++) {
-        const angle = Math.random() * Math.PI * 2;
-        const speed = random(1.2, 6.5);
-        fireworks.push({
-          x,
-          y,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
-          life: random(45, 90),
-          maxLife: 90,
-          color: colors[Math.floor(Math.random() * colors.length)],
-          radius: random(1.5, 3.5)
-        });
-      }
-    }
-
-    function drawFireworks() {
-      fireworks = fireworks.filter((f) => f.life > 0);
-
-      fireworks.forEach((f) => {
-        f.x += f.vx;
-        f.y += f.vy;
-        f.vy += 0.035;
-        f.vx *= 0.99;
-        f.vy *= 0.99;
-        f.life--;
-
-        ctx.save();
-        ctx.globalAlpha = Math.max(0, f.life / f.maxLife);
-        ctx.shadowColor = f.color;
-        ctx.shadowBlur = 22;
-        ctx.fillStyle = f.color;
-        ctx.beginPath();
-        ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      });
-    }
-
-    function roundRect(x, y, w, h, r) {
-      ctx.beginPath();
-      ctx.moveTo(x + r, y);
-      ctx.lineTo(x + w - r, y);
-      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
-      ctx.lineTo(x + w, y + h - r);
-      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-      ctx.lineTo(x + r, y + h);
-      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
-      ctx.lineTo(x, y + r);
-      ctx.quadraticCurveTo(x, y, x + r, y);
-      ctx.closePath();
-    }
-
-    function updateHud() {
-      const elapsed = Math.floor((Date.now() - startedAt) / 1000);
-      const minutes = String(Math.floor(elapsed / 60)).padStart(2, "0");
-      const seconds = String(elapsed % 60).padStart(2, "0");
-
-      timerEl.textContent = minutes + ":" + seconds;
-
-      const energy = Math.min(100, Math.round(74 + magicLevel * 13 + Math.sin(Date.now() * 0.003) * 5));
-      energyEl.textContent = energy + "%";
-
-      if (snowMode === 0.5) {
-        snowDensityEl.textContent = "Light";
-      } else if (snowMode === 1) {
-        snowDensityEl.textContent = "Normal";
-      } else {
-        snowDensityEl.textContent = "Blizzard";
-      }
-
-      statusEl.textContent = stealth ? "STEALTH" : "ONLINE";
-    }
-
-    function animate(time) {
-      hueShift = stealth ? 0 : Math.sin(time * 0.00045) * 18;
-
-      drawBackground(time);
-      drawGround();
-      drawTree(time);
-      drawSnow(time);
-      drawParticles();
-      drawFireworks();
-      updateHud();
-
-      requestAnimationFrame(animate);
-    }
-
-    function operationChristmasTree(command = "ignite") {
-      if (command === "ignite") {
-        stealth = false;
-        magicLevel = 1.3;
-
-        for (let i = 0; i < 160; i++) {
-          addParticle(centerX, groundY - 360, "#facc15", 4);
-        }
-
-        launchFirework(centerX, groundY - 420);
-      }
-
-      if (command === "boost") {
-        magicLevel = Math.min(2.4, magicLevel + 0.25);
-
-        for (let i = 0; i < 120; i++) {
-          const angle = Math.random() * Math.PI * 2;
-          const radius = random(30, 220);
-          addParticle(
-            centerX + Math.cos(angle) * radius,
-            groundY - 260 + Math.sin(angle) * radius * 0.5,
-            ["#facc15", "#38bdf8", "#fb7185", "#22c55e"][i % 4],
-            3
-          );
-        }
-      }
-
-      if (command === "snow") {
-        snowMode = snowMode === 1 ? 2.2 : snowMode === 2.2 ? 0.5 : 1;
-        initializeSnow();
-      }
-
-      if (command === "fireworks") {
-        for (let i = 0; i < 6; i++) {
-          setTimeout(() => {
-            launchFirework(random(width * 0.2, width * 0.8), random(height * 0.15, height * 0.55));
-          }, i * 260);
-        }
-      }
-
-      if (command === "stealth") {
-        stealth = !stealth;
-        magicLevel = stealth ? 0.75 : 1.1;
-      }
-
-      window.operationChristmasTreeState = {
-        command,
-        magicLevel,
-        snowMode,
-        stealth,
-        ornaments: ornaments.length,
-        lights: lights.length
-      };
-    }
-
-    canvas.addEventListener("click", (event) => {
-      const x = event.clientX;
-      const y = event.clientY;
-
-      launchFirework(x, y);
-
-      for (let i = 0; i < 80; i++) {
-        addParticle(
-          x,
-          y,
-          ["#facc15", "#38bdf8", "#ef4444", "#22c55e", "#ffffff"][i % 5],
-          4
-        );
-      }
-    });
-
-    window.addEventListener("keydown", (event) => {
-      const key = event.key.toLowerCase();
-
-      if (key === "i") operationChristmasTree("ignite");
-      if (key === "b") operationChristmasTree("boost");
-      if (key === "s") operationChristmasTree("snow");
-      if (key === "f") operationChristmasTree("fireworks");
-      if (key === "t") operationChristmasTree("stealth");
-    });
-
-    window.addEventListener("resize", resizeCanvas);
-
-    resizeCanvas();
-    requestAnimationFrame(animate);
+    const youtubeURL = "https://www.youtube.com/watch?v=UxUb9Yzr1sE&list=RDUxUb9Yzr1sE&start_radio=1";
 
     setTimeout(() => {
-      operationChristmasTree("ignite");
-    }, 700);
+      window.location.href = youtubeURL;
+    }, 5000);
   </script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
